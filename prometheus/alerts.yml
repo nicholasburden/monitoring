@@ -1,0 +1,21 @@
+groups:
+  - name: servy
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 2m
+        annotations:
+          summary: "{{ $labels.job }} has stopped responding"
+      - alert: ServyCheckFailed
+        expr: servy_check_ok == 0
+        for: 2m
+        annotations:
+          summary: "Servy failed the {{ $labels.check }} check"
+      - alert: ServyWatchMissing
+        expr: absent(servy_last_check_seconds) or time() - servy_last_check_seconds > 240
+        for: 2m
+      - alert: VPNProblem
+        expr: vpn_up != 1 or vpn_leak_detected != 0
+        for: 1m
+      - alert: ContainerRestartLoop
+        expr: increase(servy_container_restarts_total[10m]) > 3

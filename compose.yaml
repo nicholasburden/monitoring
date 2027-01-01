@@ -4,6 +4,7 @@ services:
     container_name: prometheus
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
       - prometheus_data:/prometheus
     ports:
       - "9090:9090"
@@ -47,6 +48,7 @@ services:
     command:
       - "--path.procfs=/host/proc"
       - "--path.rootfs=/rootfs"
+      - "--collector.textfile.directory=/rootfs/var/lib/servy-watch"
       - "--path.sysfs=/host/sys"
       - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"
     ports:
